@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Colab Auto Coder",
+  "version": "0.2.4",
+  "description": "Types and runs local Python practice snippets in Google Colab for a selected duration.",
+  "permissions": ["storage", "alarms", "activeTab", "tabs", "debugger"],
+  "host_permissions": ["https://colab.research.google.com/*"],
+  "background": { "service_worker": "dist/background.js", "type": "module" },
+  "action": { "default_title": "Colab Auto Coder", "default_popup": "dist/index.html" },
+  "content_scripts": [{ "matches": ["https://colab.research.google.com/*"], "js": ["dist/content.js"], "run_at": "document_idle" }]
+}
